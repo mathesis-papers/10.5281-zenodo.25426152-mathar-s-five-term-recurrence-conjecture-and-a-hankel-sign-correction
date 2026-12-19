@@ -5,13 +5,15 @@
 We prove R. J. Mathar's five-term recurrence conjecture of 13 February 2015 (OEIS A186335, revision 11, second FORMULA line) for every integer n >= 4. The defining sum has generating function ((1-x-x^2)(1-x-5x^2))^(-1/2), whose four branch points force recurrence span at least four. We also correct the entry's Hankel-transform sign to (-1)^floor((n+1)/2), prove the empirical generating function of the linked sequence A128056, and derive V. Kotesovec's asymptotic formula.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25426153](https://doi.org/10.5281/zenodo.25426153)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25426152](https://doi.org/10.5281/zenodo.25426152)
 - License: CC-BY-4.0
 - Version: 3
 - Mathesis record: [mathar-a186335-five-term-recurrence](https://mathesis-omega-research.apps.chrono-ai.fun/papers/mathar-a186335-five-term-recurrence?version=3)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Mathar's five-term recurrence conjecture and a Hankel sign correction. Mathesis, version 3. https://mathesis-omega-research.apps.chrono-ai.fun/papers/mathar-a186335-five-term-recurrence?version=3
+Haobo Ma, Wenlin Zhang (2026). Mathar's five-term recurrence conjecture and a Hankel sign correction. Mathesis, version 3. https://doi.org/10.5281/zenodo.25426153
 
 ## Statement progress
 
