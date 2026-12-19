@@ -1,0 +1,189 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:mathar-a186335-five-term-recurrence:3:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "1ce2944a218087efcb6c57e6d886645eaa7712e0",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/1ce2944a218087efcb6c57e6d886645eaa7712e0/D5/S1/Recurrence/Algebraic/MatharA186335FiveTermRecurrence.lean"
+      },
+      "lineage": "collected:mathar-a186335-five-term-recurrence:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mathar-a186335-five-term-recurrence",
+      "scope": "in_scope",
+      "statement": "The sequence \\eqref{eq:sum} satisfies Mathar's recurrence\n\\begin{equation}\n\\begin{split}\n n a_n+(1-2n)a_{n-1}+5(1-n)a_{n-2}\n  +3(2n-3)a_{n-3}+5(n-2)a_{n-4}=0\n\\end{split}\n\\end{equation}\nfor every integer $n\\geq4$. Together with $a_0=1$, $a_1=1$, $a_2=4$\nand $a_3=7$, this recurrence uniquely determines the sequence.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Mathar's five-term recurrence conjecture and a Hankel sign correction",
+      "toolchain": null,
+      "version": 3,
+      "work": "mathar-a186335-five-term-recurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:mathar-a186335-five-term-recurrence:3:s2",
+      "kind": "paper",
+      "label": "Lemma",
+      "lean_source": {
+        "revision": "1ce2944a218087efcb6c57e6d886645eaa7712e0",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/1ce2944a218087efcb6c57e6d886645eaa7712e0/D5/S1/Recurrence/Algebraic/MatharA186335FiveTermRecurrence.lean"
+      },
+      "lineage": "collected:mathar-a186335-five-term-recurrence:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mathar-a186335-five-term-recurrence",
+      "scope": "in_scope",
+      "statement": "The ordinary generating function $A(x)=\\sum_{n\\geq0}a_nx^n$ is\n\\begin{equation}\n A(x)=\\frac{1}{\\sqrt{(1-x-x^2)(1-x-5x^2)}}.\n\\end{equation}",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Mathar's five-term recurrence conjecture and a Hankel sign correction",
+      "toolchain": null,
+      "version": 3,
+      "work": "mathar-a186335-five-term-recurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:mathar-a186335-five-term-recurrence:3:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "1ce2944a218087efcb6c57e6d886645eaa7712e0",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/1ce2944a218087efcb6c57e6d886645eaa7712e0/D5/S1/Recurrence/Algebraic/MatharA186335FiveTermRecurrence.lean"
+      },
+      "lineage": "collected:mathar-a186335-five-term-recurrence:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mathar-a186335-five-term-recurrence",
+      "scope": "in_scope",
+      "statement": "Every nonzero polynomial-coefficient recurrence for $(a_n)$ that holds\nfor all sufficiently large $n$ has span at least four. Here the span is\nthe difference between the largest and smallest lags with nonzero\ncoefficient polynomials. In particular \\eqref{eq:rec} has minimal span.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Mathar's five-term recurrence conjecture and a Hankel sign correction",
+      "toolchain": null,
+      "version": 3,
+      "work": "mathar-a186335-five-term-recurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:mathar-a186335-five-term-recurrence:3:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "1ce2944a218087efcb6c57e6d886645eaa7712e0",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/1ce2944a218087efcb6c57e6d886645eaa7712e0/D5/S1/Recurrence/Algebraic/MatharA186335FiveTermRecurrence.lean"
+      },
+      "lineage": "collected:mathar-a186335-five-term-recurrence:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mathar-a186335-five-term-recurrence",
+      "scope": "in_scope",
+      "statement": "As $n\\to\\infty$,\n\\begin{equation}\n a_n\\sim\\frac{((1+\\sqrt{21})/2)^{n+3/2}}\n                  {2\\,21^{1/4}\\sqrt{\\pi n}}.\n\\end{equation}",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Mathar's five-term recurrence conjecture and a Hankel sign correction",
+      "toolchain": null,
+      "version": 3,
+      "work": "mathar-a186335-five-term-recurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:mathar-a186335-five-term-recurrence:3:s5",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "1ce2944a218087efcb6c57e6d886645eaa7712e0",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/1ce2944a218087efcb6c57e6d886645eaa7712e0/D5/S1/Recurrence/Algebraic/MatharA186335FiveTermRecurrence.lean"
+      },
+      "lineage": "collected:mathar-a186335-five-term-recurrence:s5",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "mathar-a186335-five-term-recurrence",
+      "scope": "in_scope",
+      "statement": "For every $n\\geq0$,\n\\begin{equation}\n H_n(a)=(-1)^{\\lfloor(n+1)/2\\rfloor}d_n.\n\\end{equation}\nThe ordinary generating function of $(d_n)$ is\n\\begin{equation}\n \\sum_{n\\geq0}d_n x^n\n =\\frac{(1-2x)(1-x+4x^2)}{1+12x^2+16x^4}.\n\\end{equation}",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Mathar's five-term recurrence conjecture and a Hankel sign correction",
+      "toolchain": null,
+      "version": 3,
+      "work": "mathar-a186335-five-term-recurrence"
+    }
+  ]
+}

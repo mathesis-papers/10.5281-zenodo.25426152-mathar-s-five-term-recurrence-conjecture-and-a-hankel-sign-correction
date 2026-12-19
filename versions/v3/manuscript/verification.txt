@@ -1,0 +1,6 @@
+A186335 sum, polynomial moments and recurrence with initial values agree for n=0..60.
+The 31 printed A186335 terms agree. P*A^2=1 through degree 60.
+Hankel determinants of A186335, A128057 and A128058 agree with the formulas for n=0..22.
+The first 23 printed A128056 terms agree with the rational generating function.
+The Lucas formula holds and the sign (-1)^n fails exactly at residues 2 and 3 modulo 4 for n=0..22.
+At n=2 the A186335 and A128056 Hankel values are 6 and -6, respectively.

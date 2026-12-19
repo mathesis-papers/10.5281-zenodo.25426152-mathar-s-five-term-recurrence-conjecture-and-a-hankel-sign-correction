@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Mathar's five-term recurrence conjecture and a Hankel sign correction},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Central-binomial transform; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Mathar's five-term recurrence conjecture\\and a Hankel sign correction}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove R.\ J.\ Mathar's five-term recurrence conjecture of 13 February
+2015 (OEIS A186335, revision~11, second FORMULA line) for every integer
+$n\geq4$. The defining sum has generating function
+$((1-x-x^2)(1-x-5x^2))^{-1/2}$, whose four branch points force recurrence
+span at least four. We also correct the entry's Hankel-transform sign to
+$(-1)^{\lfloor(n+1)/2\rfloor}$, prove the empirical generating function
+of the linked sequence A128056, and derive V.\ Kotesovec's asymptotic formula.
+\end{abstract}
+
+\section{The sequence and the recurrence}
+Mathar's conjecture for the central-binomial transform A186335
+\cite[FORMULA]{oeis} gives a five-term recurrence with coefficients linear
+in the index. We prove it directly from the entry's double sum, making
+its support and initial index explicit. The useful step is to identify the
+generating function of that sum. Differentiation then gives the recurrence
+by the inverse-root method of Mathar \cite[Section~2, equation~(4)]{mathar}.
+This is a concrete application of the established passage from algebraic
+generating functions to polynomial-coefficient recurrences, also discussed
+by Ekhad, Yang and Zeilberger \cite[pp.~1--2]{eyz}.
+The four branch points give a sharp lower bound on the recurrence span.
+The same generating function also gives a parity decomposition of the
+Hankel determinants, which explains the sign in the relation to A128056.
+
+Write $c_m=\binom{2m}{m}$ for $m\geq0$. For each integer $n\geq0$, define
+\begin{equation}\label{eq:sum}
+ a_n=\sum_{\substack{0\leq j\leq k\leq n\\
+                    k+j\leq n,\ n-k-j\leq k-j}}
+       \binom{k-j}{n-k-j}\binom{k}{j}c_{n-k-j}.
+\end{equation}
+Thus every binomial coefficient has a nonnegative upper argument,
+and every central-binomial index is nonnegative. This is the
+nonnegative-support interpretation of the double sum in A186335. All
+terms outside the displayed support contribute zero. In particular,
+no value $c_m$ for $m<0$ is needed. The first terms are
+\[
+ 1,\ 1,\ 4,\ 7,\ 21,\ 46,\ 127,\ 309,\ 832,\ 2131,\ldots.
+\]
+
+\begin{theorem}\label{thm:main}
+The sequence \eqref{eq:sum} satisfies Mathar's recurrence
+\begin{equation}\label{eq:rec}
+\begin{split}
+ n a_n+(1-2n)a_{n-1}+5(1-n)a_{n-2}
+  +3(2n-3)a_{n-3}+5(n-2)a_{n-4}=0
+\end{split}
+\end{equation}
+for every integer $n\geq4$. Together with $a_0=1$, $a_1=1$, $a_2=4$
+and $a_3=7$, this recurrence uniquely determines the sequence.
+\end{theorem}
+
+\section{Generating function and proof}
+All identities in this section are in the ring $\mathbb{Q}[[x]]$ of
+formal power series. For a series $F$, the notation $[x^n]F$ denotes
+its coefficient of $x^n$. Square roots and inverse square roots are
+the formal series with constant coefficient~1.
+
+\begin{lemma}\label{lem:gf}
+The ordinary generating function $A(x)=\sum_{n\geq0}a_nx^n$ is
+\begin{equation}\label{eq:gf}
+ A(x)=\frac{1}{\sqrt{(1-x-x^2)(1-x-5x^2)}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a summand in \eqref{eq:sum}, put
+\[
+ m=n-k-j,\qquad \ell=k-j-m.
+\]
+The support conditions are equivalent to $m,j,\ell\geq0$, with
+\[
+ k=m+j+\ell,\qquad n=2m+2j+\ell.
+\]
+These formulas are inverse to the substitution, so they give a
+bijection of the summation indices. Moreover,
+\[
+ \binom{k-j}{n-k-j}\binom{k}{j}
+ =\binom{m+\ell}{m}\binom{m+j+\ell}{j}
+ =\frac{(m+j+\ell)!}{m!j!\ell!}.
+\]
+Consequently,
+\begin{align*}
+ A(x)
+ &=\sum_{m,j,\ell\geq0}c_m
+       \frac{(m+j+\ell)!}{m!j!\ell!}x^{2m+2j+\ell}\\
+ &=\sum_{m\geq0}c_m x^{2m}(1-x-x^2)^{-m-1}.
+\end{align*}
+For the last equality, expand
+$(1-u-v)^{-m-1}$ first in powers of $u+v$ and then use the
+binomial theorem. The coefficient of $u^\ell v^j$ is
+$(m+j+\ell)!/(m!j!\ell!)$. Every coefficient in the sums above
+receives finitely many contributions, which justifies the rearrangement.
+
+Set $D=1-x-x^2$ and $B=D^{-1}$. The binomial theorem gives
+$C(t)=\sum_{m\geq0}c_m t^m=(1-4t)^{-1/2}$. Since $x^2B$ has
+zero constant coefficient, its substitution into $C$ is defined, and
+\[
+ A(x)=B\,C(x^2B)=D^{-1}(1-4x^2/D)^{-1/2}.
+\]
+Squaring shows that $A(x)^2=1/(D(D-4x^2))$. Both sides of
+\eqref{eq:gf} have constant coefficient~1, so uniqueness of the
+formal square root proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let
+\[
+ P(x)=(1-x-x^2)(1-x-5x^2)
+     =1-2x-5x^2+6x^3+5x^4.
+\]
+Differentiating $P A^2=1$ and cancelling the invertible series $2A$
+gives
+\begin{equation}\label{eq:ode}
+ P(x)A'(x)+\tfrac12P'(x)A(x)=0,
+ \qquad \tfrac12P'=-1-5x+9x^2+10x^3.
+\end{equation}
+To see each index shift explicitly, write $P=\sum_{t=0}^4p_t x^t$.
+For $n\geq4$, the coefficient of $x^{n-1}$ in \eqref{eq:ode} is
+\[
+ \sum_{t=0}^4 p_t\left(n-\frac t2\right)a_{n-t}=0.
+\]
+At $n=4$ the derivative contribution with $t=4$ is zero, so this
+formula includes the boundary index. Substitution of
+$(p_0,p_1,p_2,p_3,p_4)=(1,-2,-5,6,5)$ gives \eqref{eq:rec}.
+
+The constant, linear and quadratic coefficients in \eqref{eq:ode}
+give $a_1=a_0$, $2a_2=3a_1+5a_0$, and
+$3a_3=5a_2+10a_1-9a_0$. Since \eqref{eq:sum} gives $a_0=1$,
+these yield $1,1,4,7$ as asserted. For example, the first full
+recurrence is $84-49-60+15+10=0$ at $n=4$.
+For every $n\geq4$ the leading coefficient $n$ is nonzero, so
+induction proves uniqueness over $\mathbb{Q}$, and hence for integer
+sequences as well.
+\end{proof}
+
+\begin{corollary}\label{cor:minimal}
+Every nonzero polynomial-coefficient recurrence for $(a_n)$ that holds
+for all sufficiently large $n$ has span at least four. Here the span is
+the difference between the largest and smallest lags with nonzero
+coefficient polynomials. In particular \eqref{eq:rec} has minimal span.
+\end{corollary}
+\begin{proof}
+After shifting the index, write the recurrence as
+$\sum_{j=0}^r p_j(n)a_{n-j}=0$, where $r$ is its span and $p_0,p_r$ are
+nonzero. With $\theta=x\,d/dx$, the series
+$\sum_{j=0}^r x^j p_j(\theta+j)A(x)$ is a polynomial, since its
+coefficients vanish for all sufficiently large indices. Put
+$d=\max_j\deg p_j$ and $\ell(x)=\sum_{j=0}^r [t^d]p_j(t)\,x^j$.
+The leading differential coefficient is $x^d\ell(x)$, where $\ell$ is
+nonzero and has degree at most $r$. Both quadratic factors of the
+radicand in \eqref{eq:gf} have two simple roots. They have no root in
+common since their difference is a nonzero multiple of $x^2$ and their
+constant terms are~1. The germ \eqref{eq:gf} at zero continues along
+any path avoiding these roots, and the differential identity continues
+with it by the identity theorem. Near each of the four nonzero roots $\alpha$, a
+local branch of $A$ has leading term $c(x-\alpha)^{-1/2}$ with $c\ne0$.
+If $\ell(\alpha)\ne0$, the derivative of order $d$ gives an uncancelled
+term of order $(x-\alpha)^{-d-1/2}$, contradicting the polynomial
+right-hand side. Thus $\ell$ has at least four roots and $r\geq4$.
+\end{proof}
+
+\section{The asymptotic formula in the same entry}
+The generating function also proves the formula attributed to
+V.\ Kotesovec, 30 October 2017, in A186335 \cite[FORMULA]{oeis}.
+Here $u_n\sim v_n$ means $u_n/v_n\to1$ as $n\to\infty$.
+
+\begin{corollary}\label{cor:asymp}
+As $n\to\infty$,
+\begin{equation}\label{eq:asymp}
+ a_n\sim\frac{((1+\sqrt{21})/2)^{n+3/2}}
+                  {2\,21^{1/4}\sqrt{\pi n}}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Put $\rho=(\sqrt{21}-1)/10=2/(1+\sqrt{21})$.
+Then $1-\rho-5\rho^2=0$ and
+\[
+ 1-x-5x^2=(1-x/\rho)(1+5\rho x).
+\]
+Thus $A(x)=H(x)(1-x/\rho)^{-1/2}$, where
+\[
+ H(x)=\bigl((1-x-x^2)(1+5\rho x)\bigr)^{-1/2}.
+\]
+The other roots of $P$ are $-1/(5\rho)$ and
+$(-1\pm\sqrt5)/2$. Their moduli all exceed $\rho$.
+Hence $H$ is analytic in a disk of radius strictly larger than $\rho$,
+and $A$ extends to that disk slit along the real axis from $\rho$.
+The square-root coefficient
+transfer theorem \cite[Theorems~VI.1, VI.3 and Corollary~VI.1]{fs} applies
+at the unique singularity of smallest modulus and gives
+\[
+ a_n\sim H(\rho)\frac{\rho^{-n}}{\sqrt{\pi n}}.
+\]
+The identities $1-\rho-\rho^2=4\rho^2$ and
+$1+5\rho^2=\sqrt{21}\rho$ give
+$H(\rho)=1/(2\,21^{1/4}\rho^{3/2})$, proving \eqref{eq:asymp}.
+\end{proof}
+
+\section{Hankel signs and the linked generating function}
+For a sequence $s=(s_j)_{j\geq0}$ write
+$H_n(s)=\det(s_{i+j})_{0\leq i,j\leq n}$. Let $b$ be the coefficient
+sequence of $(1+x)/\sqrt{1+4x^2}$ (A128057), and put $d_n=H_n(b)$, the
+sequence A128056 \cite{a128057,a128056}. P.\ Barry wrote
+``\verb|Hankel transform is (-1)^n*A128056(n).|''
+in A186335 \cite[COMMENTS, revision~2, 18 February 2011]{oeis}.
+At $n=2$ the two determinants $H_2(a)$ and $d_2$ are $6$ and $-6$, respectively.
+The all-index comparison follows from the same calculation that proves
+the empirical generating function of A128056.
+
+\begin{theorem}\label{thm:hankel}
+For every $n\geq0$,
+\begin{equation}\label{eq:sign}
+ H_n(a)=(-1)^{\lfloor(n+1)/2\rfloor}d_n.
+\end{equation}
+The ordinary generating function of $(d_n)$ is
+\begin{equation}\label{eq:detgf}
+ \sum_{n\geq0}d_n x^n
+ =\frac{(1-2x)(1-x+4x^2)}{1+12x^2+16x^4}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Translating a moment sequence, that is, replacing $s_j$ by the moment
+of $(t-\beta)^j$ for the linear functional $t^j\mapsto s_j$, preserves
+each Hankel determinant by a unit triangular change of basis. Its
+generating function becomes $(1+\beta x)^{-1}S(x/(1+\beta x))$ if
+$S(x)=\sum_{j\geq0}s_jx^j$. For $A(x)$ and $\beta=1/2$ this gives
+\[
+ \frac{1+x/2}{\sqrt{(1-5x^2/4)(1-21x^2/4)}}.
+\]
+For a parameter $c$, define $L_c(f)=[v^0]f(c+v+v^{-1})$ and
+$m_j=L_c(y^j)$ for polynomials in $y$. Expanding the geometric series
+and using $[v^0](v+v^{-1})^{2j}=\binom{2j}{j}$ gives
+$\sum_{j\geq0}m_jz^j=((1-cz)^2-4z^2)^{-1/2}$.
+Both moment sequences above have the form
+$s_{2j}=m_j$, $s_{2j+1}=\gamma m_j$, with $(c,\gamma)=(13/4,1/2)$
+for translated $a$ and $(-2,1)$ for $b$.
+
+Put $e=1+\lfloor n/2\rfloor$ and $q=\lfloor(n+1)/2\rfloor$. In the
+Gram matrix for the moment functional of $s$, use the even basis
+$t^{2i}$ for $0\leq i<e$, and replace each odd basis element $t^{2j+1}$
+by $t^{2j+1}-\gamma t^{2j}$ for $0\leq j<q$. Its block determinants
+are $D_e(c)$ and $\det(L_c((y-\gamma^2)y^{i+j}))_{0\leq i,j<q}$, where
+$D_k(c)=\det(m_{i+j})_{0\leq i,j<k}$ and an empty determinant is~1.
+
+The monic polynomials $P_0(y)=1$ and
+$P_k(y)=2T_k((y-c)/2)$ for $k\geq1$, with $T_k$ the Chebyshev
+polynomial of the first kind, are orthogonal for $L_c$. Substitution of
+$c+v+v^{-1}$ gives $v^k+v^{-k}$ for $k\geq1$, so the squared norms are
+$1,2,2,\ldots$. Therefore $D_k(c)=2^{k-1}$ for $k\geq1$.
+For any scalar $\lambda$ the monic polynomial $P_q(\lambda)$ is the
+determinant with first $q$ rows $(m_i,m_{i+1},\ldots,m_{i+q})$,
+$0\leq i<q$, and last row $(1,\lambda,\ldots,\lambda^q)$, divided by
+$D_q(c)$. This follows from monicity and orthogonality. Subtract
+$\lambda$ times the preceding column from each column in descending
+order and expand the last row. The second block determinant above is
+therefore $(-1)^qD_q(c)P_q(\gamma^2)$. This formula also holds at $q=0$.
+
+For translated $a$ and for $b$, the arguments $(\gamma^2-c)/2$
+are $-3/2$ and $3/2$, respectively. Chebyshev parity and the equality of
+the $D_k(c)$ factors give \eqref{eq:sign}. For $b$, write
+$u_j=d_{2j+1}=2^{2j}(-1)^{j+1}2T_{j+1}(3/2)$. The norm factors give
+$d_{2j+2}=2u_j$. The Chebyshev recurrence gives $u_0=-3$, $u_1=28$
+and $u_{j+2}=-12u_{j+1}-16u_j$. Hence
+$\sum_{j\geq0}u_j z^j=(-3-8z)/(1+12z+16z^2)$.
+The full series is $1+(x+2x^2)\sum_{j\geq0}u_j x^{2j}$, which
+simplifies to \eqref{eq:detgf}.
+\end{proof}
+
+The same calculation gives $d_n=(-1)^q2^{n-1}L_{2q}$ for
+$q=\lfloor(n+1)/2\rfloor$, where $L_j$ is the Lucas sequence
+($L_0=2$, $L_1=1$, $L_{j+2}=L_{j+1}+L_j$). Indeed,
+$2T_q(3/2)=L_{2q}$ by the roots $(3\pm\sqrt5)/2$ of the
+Chebyshev recurrence at $3/2$. At $n=0$ the formula gives $1$ directly.
+In particular $d_n\ne0$, so Barry's sign fails precisely when $n$ and
+$q$ have opposite parity, that is, for $n\equiv 2,3\pmod 4$.
+
+In the first FORMULA line of A128056, both parity cases reduce to
+$(-1)^q L_{2q}$ times $5/6-\cos(2\pi q/3)/3$ and
+$\mathrm{A128055}(n)=2^{\mathrm{A128054}(n)}$ \cite{a128055}.
+The exponent equals $n$ for $n\equiv 0,5\pmod{6}$ and $n-1$ otherwise
+\cite{a128054}. The cosine factor is $1/2$ in those two residue classes
+and $1$ elsewhere, giving the stated Lucas-number formula.
+
+Binomial translation with $\beta=-1$ sends $b$ to A128058, as follows
+from $(1-x)^{-1}S(x/(1-x))$ for $S(x)=(1+x)/\sqrt{1+4x^2}$.
+This proves the shared Hankel-transform assertion in that entry
+\cite{a128058}. The Gram-basis method is also used for other Hankel
+determinant families by Liu, Wang and Zhang \cite[Section~2]{lwz}.
+
+\section{Formal statement and finite checks}
+The pinned Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/1ce2944a218087efcb6c57e6d886645eaa7712e0/D5/S1/Recurrence/Algebraic/MatharA186335FiveTermRecurrence.lean}{\texttt{MatharA186335FiveTermRecurrence.result}}
+proves \eqref{eq:rec} for the sum \eqref{eq:sum} at every natural
+$n\geq4$ via $B\,C(x^2B)$ and its differential equation.
+
+A later Lean proof in the Left to Solve \texttt{open-math-agents}
+repository (pull request \#29296, merged 28 November 2026) proves the
+same recurrence for a rational sequence. The credited accounts are
+KoaOkano for the
+\href{https://github.com/lefttosolve2/open-math-agents/blob/d03913930664dca94c1132bb8b7c3a721ea57b5e/statements/oeis-a186335.lean}{formal statement}
+and grp06 for the
+\href{https://github.com/lefttosolve2/open-math-agents/blob/d03913930664dca94c1132bb8b7c3a721ea57b5e/proofs/oeis-a186335.lean}{proof \texttt{OMA.solution}}.
+To recover the sum \eqref{eq:sum}, take $[z^n]\sum_{k=0}^n(z+z^2+yz^2)^k$
+and apply the linear map $y^m\mapsto c_m$. Choosing $j$ factors $z^2$
+and $m=n-k-j$ factors $yz^2$ leaves $k-j-m$ factors $z$, giving
+exactly $\binom{k}{j}\binom{k-j}{m}$ choices.
+
+The algebraic form \eqref{eq:gf}, uniqueness, minimal span, asymptotics
+and Hankel results have the written proofs above. The accompanying
+\texttt{verify.py} checks the sum against the recurrence with its initial
+values and verifies $PA^2=1$ through degree~60. It checks the Hankel
+determinants of A186335, A128057 and A128058 through index~22.
+All comparisons use exact arithmetic.
+
+\begin{thebibliography}{99}
+\bibitem{oeis}
+The OEIS Foundation Inc.,
+\emph{A186335: A transform of the central binomial coefficients}.
+Entry by P.\ Barry, 18 February 2011. Recurrence conjecture by
+R.\ J.\ Mathar, 13 February 2015. Asymptotic formula by
+V.\ Kotesovec, 30 October 2017. Revision~11, 30 October 2017.
+\url{https://oeis.org/A186335}.
+
+\bibitem{a128056}
+The OEIS Foundation Inc., \emph{A128056: Hankel transform of A128057}.
+Entry by P.\ Barry, 13 February 2007. Empirical generating function by
+C.\ Barker, 27 June 2013. \url{https://oeis.org/A128056}.
+
+\bibitem{a128057}
+The OEIS Foundation Inc., \emph{A128057: Expansion of
+$(1+x)/\sqrt{1+4x^2}$}. \url{https://oeis.org/A128057}.
+
+\bibitem{a128058}
+The OEIS Foundation Inc., \emph{A128058: Expansion of
+$1/((1-x)\sqrt{1-2x+5x^2})$}. \url{https://oeis.org/A128058}.
+
+\bibitem{a128054}
+The OEIS Foundation Inc., \emph{A128054: List the nonnegative integers
+where multiples of 6 occur twice and numbers of the form $6k+4$ are
+omitted}. \url{https://oeis.org/A128054}.
+
+\bibitem{a128055}
+The OEIS Foundation Inc., \emph{A128055: $a(n)=2^{\mathrm{A128054}(n)}$}.
+Entry by P.\ Barry, 13 February 2007. \url{https://oeis.org/A128055}.
+
+\bibitem{lwz}
+F.\ Liu, Y.\ Wang and Z.\ Zhang, \emph{Proof of Barry's Four Hankel
+Determinant Conjectures}, arXiv:2607.18644v2, 16 October 2026,
+Section~2. \url{https://arxiv.org/abs/2607.18644v2}.
+
+\bibitem{mathar}
+R.\ J.\ Mathar, \emph{P-finite Recurrences From Generating Functions
+with Roots of Polynomials}, arXiv:2109.02112v1 (2021), Section~2.
+\url{https://arxiv.org/abs/2109.02112v1}.
+
+\bibitem{eyz}
+S.\ B.\ Ekhad, M.\ Yang and D.\ Zeilberger,
+\emph{Automated Proofs of Many Conjectured Recurrences in the OEIS
+made by R.J.\ Mathar}, arXiv:1707.04654v2 (2017), pp.~1--2.
+\url{https://arxiv.org/abs/1707.04654v2}.
+
+\bibitem{fs}
+P.\ Flajolet and R.\ Sedgewick, \emph{Analytic Combinatorics},
+Cambridge University Press, 2009, Chapter~VI.
+\url{https://doi.org/10.1017/CBO9780511801655}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

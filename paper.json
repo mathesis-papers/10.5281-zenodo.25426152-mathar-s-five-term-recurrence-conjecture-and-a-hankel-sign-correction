@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 87344,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "d43c18f4704f7c9146aed4c825f1ea457e0fa45069354f10823099f9ed7281ec",
+      "sha256": "d43c18f4704f7c9146aed4c825f1ea457e0fa45069354f10823099f9ed7281ec"
+    },
+    "source": {
+      "bytes": 11291,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "052fd83c48e7ba33e2a5c8e7db63c5fd7ab3df5d1314e6a065c52f9a363f21cf",
+      "sha256": "052fd83c48e7ba33e2a5c8e7db63c5fd7ab3df5d1314e6a065c52f9a363f21cf"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We prove R. J. Mathar's five-term recurrence conjecture of 13 February 2015 (OEIS A186335, revision 11, second FORMULA line) for every integer n >= 4. The defining sum has generating function ((1-x-x^2)(1-x-5x^2))^(-1/2), whose four branch points force recurrence span at least four. We also correct the entry's Hankel-transform sign to (-1)^floor((n+1)/2), prove the empirical generating function of the linked sequence A128056, and derive V. Kotesovec's asymptotic formula.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 3,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "1ce2944a218087efcb6c57e6d886645eaa7712e0",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/1ce2944a218087efcb6c57e6d886645eaa7712e0/D5/S1/Recurrence/Algebraic/MatharA186335FiveTermRecurrence.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 87344,
+      "sha256": "d43c18f4704f7c9146aed4c825f1ea457e0fa45069354f10823099f9ed7281ec",
+      "url": "/api/v1/collected-papers/mathar-a186335-five-term-recurrence/files/pdf?version=3"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-19T18:33:54.349588523Z",
+    "record": "mathar-a186335-five-term-recurrence",
+    "repository_name": "10.5281-zenodo.25426152-mathar-s-five-term-recurrence-conjecture-and-a-hankel-sign-correction",
+    "source": {
+      "bytes": 11291,
+      "sha256": "052fd83c48e7ba33e2a5c8e7db63c5fd7ab3df5d1314e6a065c52f9a363f21cf",
+      "url": "/api/v1/collected-papers/mathar-a186335-five-term-recurrence/files/source?version=3"
+    },
+    "title": "Mathar's five-term recurrence conjecture and a Hankel sign correction",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-19T18:33:54.349588523Z",
+        "revision": "3",
+        "version": 3,
+        "version_label": null
+      }
+    ],
+    "work": "mathar-a186335-five-term-recurrence"
+  }
+}
